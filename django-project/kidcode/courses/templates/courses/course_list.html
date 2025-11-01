@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nuestros Cursos - PixelKids{% endblock %}
+
+{% block content %}
+<section class="course-hero">
+    <div class="container">
+        <h1>Explora Nuestros Cursos</h1>
+        <p class="lead">Elige tu aventura de programación</p>
+    </div>
+</section>
+
+<section class="features py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Curso 1 -->
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);">
+                        <i class="fas fa-gamepad fa-3x"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Lógica con Juegos</h3>
+                        <p>Aprende los fundamentos de la programación creando juegos divertidos.</p>
+                        <div class="course-meta">
+                            <span class="badge bg-primary">7-9 años</span>
+                            <span class="badge bg-success">12 lecciones</span>
+                        </div>
+                        <a href="{% url 'courses:course_intro' course_slug='logica-con-juegos' %}" class="btn btn-primary mt-3">Comenzar Curso</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Curso 2 -->
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #06d6a0 0%, #4cc9f0 100%);">
+                        <i class="fas fa-paint-brush fa-3x"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Arte y Animación</h3>
+                        <p>Crea arte digital y animaciones con código.</p>
+                        <div class="course-meta">
+                            <span class="badge bg-primary">8-10 años</span>
+                            <span class="badge bg-success">10 lecciones</span>
+                        </div>
+                        <a href="#" class="btn btn-primary mt-3">Próximamente</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Curso 3 -->
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(135deg, #ffd166 0%, #ff9e00 100%);">
+                        <i class="fas fa-robot fa-3x"></i>
+                    </div>
+                    <div class="course-content">
+                        <h3>Robótica Básica</h3>
+                        <p>Programa robots virtuales y resuelve desafíos.</p>
+                        <div class="course-meta">
+                            <span class="badge bg-primary">9-12 años</span>
+                            <span class="badge bg-success">15 lecciones</span>
+                        </div>
+                        <a href="#" class="btn btn-primary mt-3">Próximamente</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

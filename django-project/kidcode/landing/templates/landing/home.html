@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio - CodeKids{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    {% include 'landing/includes/hero.html' %}
+
+    <!-- Features Section -->
+    {% include 'landing/includes/features.html' %}
+
+    <!-- Activities Carousel -->
+    {% include 'landing/includes/activities_carousel.html' %}
+
+    <!-- Testimonials -->
+    {% include 'landing/includes/testimonials.html' %}
+
+    <!-- FAQ Section -->
+    {% include 'landing/includes/faq.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/modules/carousel.js' %}"></script>
+<script src="{% static 'js/modules/animations.js' %}"></script>
+{% endblock %}

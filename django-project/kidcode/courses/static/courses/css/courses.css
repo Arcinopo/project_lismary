@@ -1,0 +1,229 @@
+/* Course Intro Page Styles */
+.course-hero {
+    padding: 100px 0 50px;
+    background: linear-gradient(135deg, #ffd166 0%, #ff9e00 100%);
+    color: #333;
+    text-align: center;
+}
+
+.course-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.progress-container {
+    background-color: white;
+    border-radius: 50px;
+    height: 20px;
+    margin: 30px auto;
+    max-width: 600px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #06d6a0 0%, #4361ee 100%);
+    border-radius: 50px;
+    width: 25%;
+    transition: width 0.5s ease;
+}
+
+.badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 50px 0;
+}
+
+.badge {
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.badge:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.badge i {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.badge-1 { background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%); }
+.badge-2 { background: linear-gradient(135deg, #06d6a0 0%, #4cc9f0 100%); }
+.badge-3 { background: linear-gradient(135deg, #ffd166 0%, #ff9e00 100%); }
+.badge-4 { background: linear-gradient(135deg, #ef476f 0%, #ff70a6 100%); }
+
+.start-lesson-btn {
+    display: block;
+    margin: 50px auto;
+    font-size: 1.5rem;
+    padding: 15px 50px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.start-lesson-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* Interactive Assistant */
+.assistant {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.assistant-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.assistant-avatar:hover {
+    transform: scale(1.1);
+}
+
+.assistant-chat {
+    position: absolute;
+    bottom: 100px;
+    right: 0;
+    width: 300px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 20px;
+    display: none;
+}
+
+.assistant-chat.active {
+    display: block;
+    animation: chatAppear 0.3s ease;
+}
+
+@keyframes chatAppear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-message {
+    background-color: #f0f5ff;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.chat-message:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 20px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #f0f5ff;
+}
+
+/* Lesson Styles */
+.lesson-container {
+    padding: 50px 0;
+}
+
+.lesson-navigation {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.lessons-list .lesson-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: #333;
+}
+
+.lessons-list .lesson-item:hover {
+    background-color: #f8f9fa;
+}
+
+.lessons-list .lesson-item.active {
+    background-color: #e3f2fd;
+    color: var(--electric-blue);
+}
+
+.lesson-number {
+    width: 40px;
+    height: 40px;
+    background: var(--electric-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.code-editor {
+    background: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    color: white;
+}
+
+.editor-header {
+    background: #2d2d2d;
+    padding: 10px 20px;
+    font-family: monospace;
+}
+
+.editor-content {
+    padding: 20px;
+    font-family: monospace;
+}
+
+/* Responsive para Courses */
+@media (max-width: 768px) {
+    .course-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .badge {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .badge i {
+        font-size: 30px;
+    }
+}

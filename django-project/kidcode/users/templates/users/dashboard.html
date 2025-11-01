@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mi Dashboard - PixelKids{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero">
+    <div class="container">
+        <h1>¡Hola, {{ user.username }}!</h1>
+        <p class="lead">Continúa tu aventura de programación</p>
+    </div>
+</section>
+
+<section class="features py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h3>Tus Cursos en Progreso</h3>
+                
+                <div class="progress-courses">
+                    {% for enrollment in user_enrollments %}
+                    <div class="progress-course-card">
+                        <div class="course-info">
+                            <h5>{{ enrollment.course.title }}</h5>
+                            <p>{{ enrollment.course.description }}</p>
+                            
+                            <div class="progress mt-3" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ enrollment.progress_percentage|default:0|floatformat:0 }}">
+                                <div class="progress-bar" style="width: {{ enrollment.progress_percentage|default:0|floatformat:0 }}%;">
+                                    {{ enrollment.progress_percentage|default:0|floatformat:0 }}%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <a href="{% url 'courses:course_intro' course_slug=enrollment.course.slug %}" class="btn btn-primary">
+                                Continuar
+                            </a>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-book-open fa-3x text-muted mb-3"></i>
+                        <h4>No tienes cursos activos</h4>
+                        <p>¡Explora nuestros cursos y comienza tu viaje de programación!</p>
+                        <a href="{% url 'courses:course_list' %}" class="btn btn-primary mt-3">Explorar Cursos</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <!-- User Progress Summary -->
+                {% include 'users/includes/user_progress.html' %}
+                
+                <!-- Recent Achievements -->
+                <div class="achievements-section mt-5">
+                    <h4>Logros Recientes</h4>
+                    <div class="achievements-list">
+                        <div class="achievement-item">
+                            <div class="achievement-icon">
+                                <i class="fas fa-code text-primary"></i>
+                            </div>
+                            <div class="achievement-info">
+                                <h6>Primer Programa</h6>
+                                <small>Completaste tu primer ejercicio de código</small>
+                            </div>
+                        </div>
+                        
+                        <div class="achievement-item">
+                            <div class="achievement-icon">
+                                <i class="fas fa-gamepad text-success"></i>
+                            </div>
+                            <div class="achievement-info">
+                                <h6>Creador de Juegos</h6>
+                                <small>Completaste 5 ejercicios de juego</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

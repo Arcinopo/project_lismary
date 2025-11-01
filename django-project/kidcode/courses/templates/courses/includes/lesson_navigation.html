@@ -1,0 +1,20 @@
+<div class="lesson-navigation">
+    <h5>Lecciones del Curso</h5>
+    <div class="lessons-list">
+        {% for lesson_item in course.lessons %}
+        <a href="{% url 'courses:lesson_detail' course_slug=course.slug lesson_number=lesson_item.number %}" 
+           class="lesson-item {% if lesson_item.number == lesson.number %}active{% endif %} {% if lesson_item.completed %}completed{% endif %}">
+            <div class="lesson-number">{{ lesson_item.number }}</div>
+            <div class="lesson-info">
+                <div class="lesson-title">{{ lesson_item.title }}</div>
+                <div class="lesson-duration">{{ lesson_item.duration }} min</div>
+            </div>
+            {% if lesson_item.completed %}
+            <div class="lesson-status">
+                <i class="fas fa-check-circle text-success"></i>
+            </div>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
+</div>

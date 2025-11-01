@@ -1,0 +1,48 @@
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h5><i class="fas fa-code me-2"></i>PixelKids</h5>
+                <p>Haciendo la programación divertida y accesible para la próxima generación de creadores y solucionadores de problemas.</p>
+                <div class="mt-4">
+                    <a href="#" class="btn btn-outline-light me-2"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn btn-outline-light me-2"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn btn-outline-light me-2"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="btn btn-outline-light"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5>Cursos</h5>
+                <div class="footer-links">
+                    <a href="{% url 'courses:course_list' %}">Programación Básica</a>
+                    <a href="{% url 'courses:course_list' %}">Desarrollo de Juegos</a>
+                    <a href="{% url 'courses:course_list' %}">Diseño Web</a>
+                    <a href="{% url 'courses:course_list' %}">Animación</a>
+                    <a href="{% url 'courses:course_list' %}">Robótica</a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5>Recursos</h5>
+                <div class="footer-links">
+                    <a href="#">Guía para Padres</a>
+                    <a href="#">Recursos para Profesores</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Historias de Éxito</a>
+                    <a href="#">Centro de Ayuda</a>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <h5>Comienza Hoy</h5>
+                <p>Únete a miles de niños que ya están aprendiendo con PixelKids.</p>
+                {% if not user.is_authenticated %}
+                <a href="{% url 'users:register' %}" class="btn btn-warning mt-3">Prueba Gratuita</a>
+                {% else %}
+                <a href="{% url 'courses:course_list' %}" class="btn btn-warning mt-3">Continuar Aprendiendo</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 PixelKids. Todos los derechos reservados. | <a href="#">Política de Privacidad</a> | <a href="#">Términos de Servicio</a></p>
+        </div>
+    </div>
+</footer>

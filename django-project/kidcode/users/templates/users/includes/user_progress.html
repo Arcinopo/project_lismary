@@ -1,0 +1,24 @@
+<div class="progress-summary">
+    <h4>Tu Progreso</h4>
+    <div class="progress-stats">
+        <div class="progress-stat">
+            <div class="stat-value">{{ overall_progress }}%</div>
+            <div class="stat-label">Progreso General</div>
+        </div>
+        <div class="progress-stat">
+            <div class="stat-value">{{ completed_courses }}</div>
+            <div class="stat-label">Cursos Completados</div>
+        </div>
+        <div class="progress-stat">
+            <div class="stat-value">{{ streak_days }}</div>
+            <div class="stat-label">Días Consecutivos</div>
+        </div>
+    </div>
+    
+    <div class="motivation-message mt-3">
+        <p class="text-center">
+            <i class="fas fa-star text-warning me-2"></i>
+            {{ motivation_message }}
+        </p>
+    </div>
+</div>

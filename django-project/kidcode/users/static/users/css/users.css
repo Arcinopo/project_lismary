@@ -1,0 +1,163 @@
+/* Dashboard Styles */
+.dashboard-hero {
+    padding: 100px 0 50px;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    color: white;
+    text-align: center;
+}
+
+.dashboard-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.progress-course-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.progress-course-card .course-info h5 {
+    margin-bottom: 10px;
+}
+
+.progress-course-card .course-actions {
+    flex-shrink: 0;
+}
+
+.achievements-section {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.achievement-item:last-child {
+    border-bottom: none;
+}
+
+.achievement-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--electric-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    color: white;
+    font-size: 20px;
+}
+
+.achievement-info h6 {
+    margin-bottom: 5px;
+}
+
+/* Profile Styles */
+.profile-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.profile-avatar {
+    margin-bottom: 20px;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item h4 {
+    margin-bottom: 5px;
+    color: var(--electric-blue);
+}
+
+.profile-form {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Auth Styles */
+.auth-hero {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.auth-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.auth-header {
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+    color: var(--electric-blue);
+    margin-bottom: 10px;
+}
+
+.auth-footer {
+    margin-top: 20px;
+}
+
+/* Progress Summary */
+.progress-summary {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.progress-stat .stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--electric-blue);
+    margin-bottom: 5px;
+}
+
+.progress-stat .stat-label {
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.motivation-message {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+}

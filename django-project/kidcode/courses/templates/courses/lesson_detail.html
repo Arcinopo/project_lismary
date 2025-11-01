@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Lección {{ lesson.number }} - {{ course.title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/compiled/courses.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="lesson-container">
+    <div class="container">
+        <div class="row">
+            <!-- Lesson Navigation -->
+            <div class="col-lg-3">
+                {% include 'courses/includes/lesson_navigation.html' %}
+            </div>
+            
+            <!-- Lesson Content -->
+            <div class="col-lg-6">
+                <div class="lesson-content">
+                    <h2 class="lesson-title">Lección {{ lesson.number }}: {{ lesson.title }}</h2>
+                    
+                    <div class="lesson-video">
+                        <div class="video-placeholder">
+                            <i class="fas fa-play-circle fa-4x"></i>
+                            <p>Video de la lección</p>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-instructions">
+                        <h4>Instrucciones</h4>
+                        <p>{{ lesson.instructions }}</p>
+                    </div>
+                    
+                    <div class="coding-exercise">
+                        <h4>Tu Turno de Programar</h4>
+                        <div class="code-editor">
+                            <div class="editor-header">
+                                <span>editor.js</span>
+                            </div>
+                            <div class="editor-content">
+                                <pre><code>{{ lesson.starting_code }}</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="exercise-actions mt-3">
+                            <button class="btn btn-success run-code">
+                                <i class="fas fa-play me-2"></i>Ejecutar Código
+                            </button>
+                            <button class="btn btn-outline-secondary reset-code">
+                                <i class="fas fa-redo me-2"></i>Reiniciar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lesson Hints & Help -->
+            <div class="col-lg-3">
+                <div class="lesson-sidebar">
+                    <div class="hint-section">
+                        <h5><i class="fas fa-lightbulb me-2"></i>Pistas</h5>
+                        <div class="hint-content">
+                            <p>{{ lesson.hint }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="objectives-section mt-4">
+                        <h5><i class="fas fa-bullseye me-2"></i>Objetivos</h5>
+                        <ul class="objectives-list">
+                            {% for objective in lesson.objectives %}
+                            <li>{{ objective }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lesson Navigation Buttons -->
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                {% if previous_lesson %}
+                <a href="{% url 'courses:lesson_detail' course_slug=course.slug lesson_number=previous_lesson.number %}" class="btn btn-outline-primary me-3">
+                    <i class="fas fa-arrow-left me-2"></i>Lección Anterior
+                </a>
+                {% endif %}
+                
+                {% if next_lesson %}
+                <a href="{% url 'courses:lesson_detail' course_slug=course.slug lesson_number=next_lesson.number %}" class="btn btn-primary">
+                    Siguiente Lección<i class="fas fa-arrow-right ms-2"></i>
+                </a>
+                {% else %}
+                <a href="{% url 'courses:course_intro' course_slug=course.slug %}" class="btn btn-success">
+                    Completar Curso<i class="fas fa-trophy ms-2"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Interactive Assistant -->
+{% include 'courses/includes/assistant.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/modules/code-editor.js' %}"></script>
+<script src="{% static 'js/modules/assistant.js' %}"></script>
+{% endblock %}
